@@ -1,14 +1,16 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import BoxWrapper from "./BoxWrapper";
 
 const BREEDS = ["British Short Hair", "Munchkin", "Persian", "Other"];
 
 const Results = ({ onFeedback }) => {
+  const navigate = useNavigate();
   const [status, setStatus] = useState("idle"); // idle | wrong | done
   const [correctBreed, setCorrectBreed] = useState(BREEDS[0]);
 
   const sendFeedback = (payload) => {
-    // TODO: kirim ke backend buat continuous training
+    // TODO: send to backend for continuous training
     // fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
     onFeedback?.(payload);
     setStatus("done");
@@ -29,7 +31,7 @@ const Results = ({ onFeedback }) => {
         {status === "idle" && (
           <>
             <p>Is this result correct?</p>
-            <div className="flex w-full justify-around text-center text-l">
+            <div className="flex w-full gap-2  justify-between text-center">
               <button
                 onClick={() => sendFeedback({ isCorrect: true })}
                 className="bg-[#44A194] px-3 py-1 rounded-xl transition duration-200 hover:bg-[#3a8a7e] hover:scale-105 active:scale-95 cursor-pointer"
@@ -78,7 +80,15 @@ const Results = ({ onFeedback }) => {
         )}
 
         {status === "done" && (
-          <p className="text-[#44A194]">Thanks for your feedback! 🐱</p>
+          <>
+            <p className="text-[#44A194]">Thanks for your feedback! 🐱</p>
+            <button
+              onClick={() => navigate("/")}
+              className="px-4 py-1 rounded-xl border border-gray-400 transition duration-200 hover:bg-gray-500/20 hover:scale-105 active:scale-95 cursor-pointer"
+            >
+              ← Back to home
+            </button>
+          </>
         )}
       </div>
     </BoxWrapper>
