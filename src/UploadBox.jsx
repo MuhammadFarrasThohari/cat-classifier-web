@@ -1,4 +1,6 @@
 import { useRef, useState } from "react";
+import BoxWrapper from "./BoxWrapper";
+import UploadingState from "./UploadingState";
 
 const MAX_SIZE = 5 * 1024 * 1024;
 const ALLOWED_TYPES = ["image/png", "image/jpeg"];
@@ -7,6 +9,7 @@ const UploadBox = ({ setFiles }) => {
   const inputRef = useRef(null);
   const [dragging, setDragging] = useState(false);
   const [rejected, setRejected] = useState(false);
+  const isLoading = true;
 
   const handleFile = (file) => {
     if (!file) return;
@@ -18,6 +21,8 @@ const UploadBox = ({ setFiles }) => {
       alert("Maksimal 5MB");
       return;
     }
+
+    console.log("Berhasil upload file");
     setFiles(file);
   };
 
@@ -59,33 +64,36 @@ const UploadBox = ({ setFiles }) => {
     : "";
 
   return (
-    <div className="bg-white p-2 rounded-2xl m-8 drop-shadow-xl/40">
-      <div
-        onDragEnter={handleDragEnter}
-        onDragOver={handleDragOver}
-        onDragLeave={handleDragLeave}
-        onDrop={handleDrop}
-        className={`bg-white md:text-4xl text-2xl md:p-12 p-4 rounded-2xl border-dashed border-4 text-center flex flex-col md:gap-8 gap-4 items-center transition-colors ${borderClass}`}
-      >
-        <p>Drag & drop your cat's photo here</p>
-        <p className="md:text-3xl text-xl">or</p>
-        <button
-          type="button"
-          className="bg-[#44A194] w-fit md:px-8 md:py-2 px-4 py-1 rounded-xl hover:bg-[#29665d] transition-all ease-in"
-          onClick={() => inputRef.current?.click()}
+    <BoxWrapper>
+      {isLoading ? (
+        <UploadingState></UploadingState>
+      ) : (
+        <div
+          onDragEnter={handleDragEnter}
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
         >
-          Upload Image
-        </button>
-        <input
-          type="file"
-          ref={inputRef}
-          hidden
-          onChange={handleOnChange}
-          accept="image/png,image/jpeg"
-        />
-        <p>*PNG or JPEG, max 5mb</p>
-      </div>
-    </div>
+          <p>Drag & drop your cat's photo here</p>
+          <p className="md:text-3xl text-xl">or</p>
+          <button
+            type="button"
+            className="bg-[#44A194] w-fit md:px-8 md:py-2 px-4 py-1 rounded-xl hover:bg-[#29665d] transition-all ease-in"
+            onClick={() => inputRef.current?.click()}
+          >
+            Upload Image
+          </button>
+          <input
+            type="file"
+            ref={inputRef}
+            hidden
+            onChange={handleOnChange}
+            accept="image/png,image/jpeg"
+          />
+          <p>*PNG or JPEG, max 5mb</p>
+        </div>
+      )}
+    </BoxWrapper>
   );
 };
 

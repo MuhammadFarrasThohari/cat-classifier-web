@@ -4,9 +4,13 @@ import UploadBox from "./UploadBox";
 import Results from "./Results";
 
 function App() {
-  const handleUpload = () => {
+  const handleUpload = (files) => {
     // TODO: run prediction on uploaded file, then navigate with useNavigate:
     // navigate("/results", { state: { prediction, imageUrl } });
+    if (files) {
+      console.log("Uploading files");
+      console.log("Masuk state loading");
+    }
   };
 
   return (
